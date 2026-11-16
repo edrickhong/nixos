@@ -111,6 +111,11 @@
 		hardware.graphics = {
 			enable = true;
 			enable32Bit = true;
+
+			extraPackages = with pkgs; [
+				intel-media-driver
+				vpl-gpu-rt
+			];
 		};
 
 		hardware.nvidia = {
@@ -176,7 +181,7 @@
 			openFirewall = true;
 		};
 
-		services.xserver.videoDrivers = ["nvidia"];
+		services.xserver.videoDrivers = ["nvidia" "modesetting"];
 
 		services.avahi = {
 			enable = true;
