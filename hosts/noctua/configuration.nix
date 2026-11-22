@@ -64,6 +64,11 @@
 		users.users.jellyfin.extraGroups = ["media" "video" "render"];
 		users.users.qbittorrent.extraGroups = ["media"];
 
+		users.users = {
+			sonarr.extraGroups = ["media"];
+			radarr.extraGroups = ["media"];
+		};
+
 		nix.settings.experimental-features = [ "nix-command" "flakes"];
 
 		nixpkgs.config.allowUnfree = true;
@@ -128,6 +133,7 @@
 
 		hardware.bluetooth.enable = true;
 
+
 		services.samba = {
 			enable = true;
 			openFirewall = true;
@@ -153,6 +159,21 @@
 					"force directory mode" = "2000";
 				};
 			};
+		};
+
+		services.sonarr = {
+			enable = true;
+			openFirewall = true;
+		};
+
+		services.radarr = {
+			enable = true;
+			openFirewall = true;
+		};
+
+		services.seerr = {
+			enable = true;
+			openFirewall = true;
 		};
 
 		services.prowlarr = {
