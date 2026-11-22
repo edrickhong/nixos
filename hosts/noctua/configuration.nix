@@ -9,6 +9,7 @@
 	imports =
 	[ # Include the results of the hardware scan.
 	./hardware-configuration.nix
+	./disks.nix
 	../../de/gnome.nix 
 	];
 
@@ -178,6 +179,12 @@
 
 		services.prowlarr = {
 			enable = true;
+			openFirewall = true;
+		};
+
+		services.flaresolverr = {
+			enable = true;
+			port = 8191;
 			openFirewall = true;
 		};
 
