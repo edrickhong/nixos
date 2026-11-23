@@ -7,5 +7,12 @@
 		fsType = "ext4";
 		options = ["defaults" "noatime" "nofail"];
 	};
+
+	fileSystems."/srv/media" = {
+		device = "/mnt/storage/media";
+		fsType = "none";
+		options = ["bind" "nofail"];
+		depends = ["/mnt/storage"];
+	};
 }
 

@@ -193,8 +193,15 @@
 			webuiPort = 8080;
 		};
 
-		systemd.services.qbittorrent.serviceConfig = {
-			UMask = "0002";
+		systemd.services = {
+			qbittorrent = {
+				serviceConfig.UMask = "0002";
+				unitConfig.RequiresMountsFor = "/srv/media";
+			};
+			sonarr.unitConfig.RequiresMountsFor = "/srv/media";
+			radarr.unitConfig.RequiresMountsFor = "/srv/media";
+			jellyfin.unitConfig.RequiresMountsFor = "/srv/media";
+			samba-smbd.unitConfig.RequiresMountsFor = lib.mkForce "/var/lib/samba /srv/media";
 		};
 
 		services.jellyfin = {
