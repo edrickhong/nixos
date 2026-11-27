@@ -159,6 +159,17 @@
 					"directory mask" = "2770";
 					"force directory mode" = "2000";
 				};
+
+				storage = {
+					path = "/mnt/storage";
+					browseable = "yes";
+					"read only" = "no";
+					"guest ok" = "no";
+					"valid users" = "edrick";
+					"force group" = "media";
+					"create mask" = "0660";
+					"directory mask" = "0770";
+				};
 			};
 		};
 
