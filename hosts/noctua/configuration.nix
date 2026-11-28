@@ -118,6 +118,9 @@
 			enable = true;
 			enable32Bit = true;
 
+			package = pkgs-unstable.mesa;
+			package32 = pkgs-unstable.pkgsi686Linux.mesa;
+
 			extraPackages = with pkgs; [
 				intel-media-driver
 				vpl-gpu-rt
