@@ -99,7 +99,6 @@
 		vulkan-tools
 		vulkan-validation-layers
 		vulkan-extension-layer
-		mesa
 
 		mlocate
 
