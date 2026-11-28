@@ -75,6 +75,7 @@
 		nixpkgs.config.allowUnfree = true;
 
 		environment.systemPackages = with pkgs; [
+		mesa
 		#Sys level packages that all sytems should have
 		wget
 		git
@@ -116,9 +117,6 @@
 		hardware.graphics = {
 			enable = true;
 			enable32Bit = true;
-
-			package = pkgs-unstable.mesa;
-			package32 = pkgs-unstable.pkgsi686Linux.mesa;
 
 			extraPackages = with pkgs; [
 				intel-media-driver
