@@ -213,6 +213,8 @@
 			};
 			sonarr.unitConfig.RequiresMountsFor = "/srv/media";
 			radarr.unitConfig.RequiresMountsFor = "/srv/media";
+			sonarr.serviceConfig.UMask = lib.mkForce "0002";
+			radarr.serviceConfig.UMask = lib.mkForce "0002";
 			jellyfin.unitConfig.RequiresMountsFor = "/srv/media";
 			samba-smbd.unitConfig.RequiresMountsFor = lib.mkForce "/var/lib/samba /srv/media";
 		};
