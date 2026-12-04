@@ -134,6 +134,11 @@
 
 		hardware.bluetooth.enable = true;
 
+		services.tailscale = {
+			enable = true;
+			openFirewall = true;
+		};
+
 
 		services.samba = {
 			enable = true;
