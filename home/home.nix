@@ -130,8 +130,33 @@
 			nx-switch = "pushd ~/.config/nixos && sudo nixos-rebuild switch --flake .#$(hostname) && popd";
 			nx-init-py = "nix-init-py.sh";
 			nx-dev = "nix develop";
+			nx-update = "(cd ~/.config/nixos && nix flake update && sudo nixos-rebuild switch --flake \".#$(hostname)\" && home-manager switch --flake \".#$USER@$(hostname)\")";
+			nx-rollback = "sudo nixos-rebuild boot --rollback";
 		};
 
+		initExtra = ''
+			nx-upgrade() (
+					set -e
+
+					if [[ ! "$1" =~ ^[0-9]{2}\.(05|11)$ ]]; then
+					echo "Usage: nx-upgrade <release>"
+					return 1
+					fi
+
+					cd ~/.config/nixos
+
+					sed -i -E \
+					"s@nixpkgs/nixos-[0-9]{2}\.(05|11)@nixpkgs/nixos-$1@g;
+					s@home-manager/release-[0-9]{2}\.(05|11)@home-manager/release-$1@g" \
+					flake.nix
+
+					nix flake update nixpkgs home-manager
+
+					sudo nixos-rebuild boot --flake ".#$(hostname)"
+					home-manager switch --flake ".#$USER@$(hostname)"
+					echo "Upgrade successful. Reboot to apply."
+					)
+					'';
 	};
 
 
