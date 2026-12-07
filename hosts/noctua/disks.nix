@@ -19,6 +19,25 @@
 	systemd.tmpfiles.rules = [
 		"d /mnt/storage/games 0755 gaming users -"
 		"d /mnt/storage/games/SteamLibrary 0755 gaming users -"
+		"d /var/cache/jellyfin/transcodes-ram 0750 jellyfin jellyfin -"
 	];
+
+	fileSystems."/var/cache/jellyfin/transcodes-ram" = {
+		device = "tmpfs";
+		fsType = "tmpfs";
+
+		options = [
+			"size=16G"
+			"mode=0750"
+			"uid=989"
+			"gid=985"
+			"nosuid"
+			"nodev"
+			"noexec"
+		];
+	};
+
+	systemd.services.jellyfin.unitConfig.RequiresMountsFor = 
+		"/var/cache/jellyfin/transcodes-ram";
 }
 
