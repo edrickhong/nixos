@@ -14,6 +14,8 @@
 	];
 
 	config = {
+		# Use latest kernel
+		boot.kernelPackages = pkgs.linuxPackages_latest;
 		hardware.enableAllFirmware = true;
 
 		boot.loader = {
