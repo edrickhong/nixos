@@ -132,6 +132,7 @@
 			nx-dev = "nix develop";
 			nx-update = "(cd ~/.config/nixos && nix flake update && sudo nixos-rebuild switch --flake \".#$(hostname)\" && home-manager switch --flake \".#$USER@$(hostname)\")";
 			nx-rollback = "sudo nixos-rebuild boot --rollback";
+			nx-config = "pushd ~/.config/nixos";
 		};
 
 		initExtra = ''
