@@ -73,6 +73,8 @@
 			radarr.extraGroups = ["media"];
 		};
 
+		users.users.tdarr.extraGroups = ["media" "video" "render"];
+
 		nix.settings.experimental-features = [ "nix-command" "flakes"];
 
 		nixpkgs.config.allowUnfree = true;
@@ -106,6 +108,8 @@
 
 		mlocate
 
+		ffmpeg-full
+		libva-utils
 		] ++
 
 		(with pkgs-unstable; [
@@ -140,6 +144,31 @@
 		services.tailscale = {
 			enable = true;
 			openFirewall = true;
+		};
+
+		services.tdarr = {
+			enable = true;
+
+			libraryDir = [
+				"/srv/media/movies"
+				"/srv/media/tv"
+				"/srv/media/tdarr-cache"
+			];
+
+			server = {
+				openFirewall = false;
+			};
+
+			nodes.main = {
+				startPaused = true;
+
+				workers = {
+					transcodeCPU = 0;
+					transcodeGPU = 1;
+					healthcheckCPU = 1;
+					healthcheckGPU = 0;
+				};
+			};
 		};
 
 

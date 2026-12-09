@@ -20,6 +20,7 @@
 		"d /mnt/storage/games 0755 gaming users -"
 		"d /mnt/storage/games/SteamLibrary 0755 gaming users -"
 		"d /var/cache/jellyfin/transcodes-ram 0750 jellyfin jellyfin -"
+		"d /srv/media/tdarr-cache 2770 tdarr media -"
 	];
 
 	fileSystems."/var/cache/jellyfin/transcodes-ram" = {
