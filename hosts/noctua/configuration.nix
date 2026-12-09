@@ -150,9 +150,7 @@
 			enable = true;
 
 			libraryDir = [
-				"/srv/media/movies"
-				"/srv/media/tv"
-				"/srv/media/tdarr-cache"
+				"/srv/media"
 			];
 
 			server = {
